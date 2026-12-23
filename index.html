@@ -112,17 +112,18 @@ main>.sites{margin:0 0 8px;display:flex;gap:12px;overflow-x:auto;scroll-snap-typ
 'use strict';
 // ======================= ถ้อยคำ (แก้ตรงนี้) • {…} = ค่าจริง =======================
 const TEXT = {
-  steps: ['ประเภท', '', 'อาการ', 'แนบไฟล์', 'สถานที่', 'ข้อมูลผู้ใช้', 'ตรวจสอบ'],   // ขั้น 2 ใช้คำตามประเภท
+  steps: ['ประเภท', '', 'อาการ', 'รายละเอียด', 'แนบไฟล์', 'สถานที่', 'ข้อมูลผู้ใช้', 'ตรวจสอบ'],   // ขั้น 2 ใช้คำตามประเภท
   prev: 'ที่เลือกไว้ (แตะเพื่อแก้)',
   p1: 'ประเภท', unsure1: '🤔 ไม่แน่ใจ พิมพ์เล่าในแชตแทน',
   p2: '{คำ}', unsure2: '🤔 ไม่แน่ใจ พิมพ์ในแชต',
-  p3: 'อาการที่พบ', p3sub: 'เช่น ทำอะไรแล้วเกิด, ขึ้นข้อความอะไร, เริ่มเป็นเมื่อไร', p3hint: 'พิมพ์อาการที่พบ', p3warn: '🚫 ห้ามใส่รหัสผ่าน',
-  p4: 'แนบรูปหรือไฟล์', p4sub: 'ไม่เกิน {จำนวน} ไฟล์\u2003เอกสารรวมไม่เกิน {ขนาด} MB', p4has: 'แนบแล้ว {จำนวน} ไฟล์', p4chat: '📎 รูป/ไฟล์ที่ส่งในแชตไว้ {จำนวน} ไฟล์ จะแนบให้ด้วย',
-  p4btn: 'แตะเพื่อถ่ายรูปหรือเลือกไฟล์', p4types: 'รูป PDF Word Excel PowerPoint', p4add: '➕ เพิ่มไฟล์', p4warn: '🚫 ระวังรหัสผ่านติดในรูป', p4wait: 'กำลังเตรียมไฟล์',
-  p5: 'สถานที่', room: '🚪 ห้อง/ชั้น', roomHint: 'เช่น 201 หรือ ชั้น 2', optional: ' (ข้ามได้)',
-  p6: 'ข้อมูลผู้ใช้',
+  p3: 'อาการที่พบ',
+  p4: 'รายละเอียด', p4sub: 'เช่น ทำอะไรแล้วเกิด, ขึ้นข้อความอะไร, เริ่มเป็นเมื่อไร', p4hint: 'พิมพ์รายละเอียด', p4warn: '🚫 ห้ามใส่รหัสผ่าน',
+  p5: 'แนบรูปหรือไฟล์', p5sub: 'ไม่เกิน {จำนวน} ไฟล์\u2003เอกสารรวมไม่เกิน {ขนาด} MB', p5has: 'แนบแล้ว {จำนวน} ไฟล์', p5chat: '📎 รูป/ไฟล์ที่ส่งในแชตไว้ {จำนวน} ไฟล์ จะแนบให้ด้วย',
+  p5btn: 'แตะเพื่อถ่ายรูปหรือเลือกไฟล์', p5types: 'รูป PDF Word Excel PowerPoint', p5add: '➕ เพิ่มไฟล์', p5warn: '🚫 ระวังรหัสผ่านติดในรูป', p5wait: 'กำลังเตรียมไฟล์',
+  p6: 'สถานที่', room: '🚪 ห้อง/ชั้น', roomHint: 'เช่น 201 หรือ ชั้น 2', optional: ' (ข้ามได้)',
+  p7: 'ข้อมูลผู้ใช้',
   email: '📧 อีเมลองค์กร', emailHint: 'name@example.com', emailOther: 'ใช้อีเมลอื่น', phone: '📞 เบอร์โทรศัพท์', phoneHint: 'มือถือ 10 หลัก หรือเบอร์องค์กร 4 หลัก',
-  p7: '📋 ตรวจสอบก่อนส่ง', p7sub: 'แตะรายการเพื่อแก้', rowType: 'ประเภท', rowSymptom: 'อาการ', rowFiles: 'ไฟล์แนบ', rowSite: 'สถานที่', rowRoom: 'ห้อง/ชั้น', rowEmail: '📧 อีเมล', rowPhone: '📞 เบอร์', none: 'ไม่มี', nFiles: '{จำนวน} ไฟล์',
+  p8: '📋 ตรวจสอบก่อนส่ง', p8sub: 'แตะรายการเพื่อแก้', rowType: 'ประเภท', rowCause: 'อาการ', rowDetail: 'รายละเอียด', rowFiles: 'ไฟล์แนบ', rowSite: 'สถานที่', rowRoom: 'ห้อง/ชั้น', rowEmail: '📧 อีเมล', rowPhone: '📞 เบอร์', none: 'ไม่มี', nFiles: '{จำนวน} ไฟล์',
   back: '‹ ย้อนกลับ', next: 'ถัดไป', skip: '⏭️ ข้าม', check: 'ตรวจสอบก่อนส่ง', send: '📨 ยืนยันส่ง',
   sending: 'กำลังส่งเรื่อง', sendingFiles: 'กำลังส่งเรื่องและไฟล์ อาจใช้เวลาสักครู่', dontClose: 'อย่าเพิ่งปิดหน้านี้',
   done: 'ส่งเรื่องแล้ว', doneSub: 'ดูรายละเอียดได้ในแชต', lost: '⚠️ แนบไม่สำเร็จ {จำนวน} ไฟล์ ส่งเพิ่มได้ทางเมนู "สอบถามทั่วไป"', close: 'กลับไปที่แชต',
@@ -170,7 +171,7 @@ async function api(action, data) {
 
 // ======================= ข้อมูลที่กรอก =======================
 let F = null;          // ตัวเลือกจากบอท
-const S = { page: 1, backTo: 0, type: null, item: null, symptom: '', files: [], site: null, building: null, siteAt: 0, room: '',
+const S = { page: 1, backTo: 0, type: null, item: null, cause: null, detail: '', files: [], site: null, building: null, siteAt: 0, room: '',
   useEmail: false, email: '', usePhone: false, phone: '', id: newId(), errs: {} };
 
 const emailValue = () => S.useEmail ? F.profile.email : S.email.trim();
@@ -178,16 +179,18 @@ const phoneValue = () => S.usePhone ? F.profile.phone : phoneNo(S.phone);
 const placeText = () => !S.building ? '' : (S.site.v && S.building.v ? [S.site.t, S.building.t] : [S.building.t]).join(' • ');
 const maxFiles = () => F.files.max - F.files.chat;
 
+const causes = () => (S.item && S.item.items) || [];      // อาการของอุปกรณ์/ระบบที่เลือก (หมวดชั้น 3)
 const valid = {
   1: () => !!S.type,
   2: () => !!S.type && (!S.type.items.length || !!S.item),
-  3: () => !!S.symptom.trim(),
-  4: () => true,
-  5: () => (!F.need.loc || !!S.building) && (!F.need.room || !!S.room.trim()),
-  6: () => isEmail(emailValue()) && (phoneValue() ? isPhone(phoneValue()) : !F.need.phone)
+  3: () => valid[2]() && (!causes().length || !!S.cause),
+  4: () => !!S.detail.trim(),
+  5: () => true,
+  6: () => (!F.need.loc || !!S.building) && (!F.need.room || !!S.room.trim()),
+  7: () => isEmail(emailValue()) && (phoneValue() ? isPhone(phoneValue()) : !F.need.phone)
 };
-const skipped = p => (p === 2 && S.type && !S.type.items.length) || (p === 5 && !F.has.loc && !F.has.room);
-const firstInvalid = () => { for (let p = 1; p <= 6; p++) if (!valid[p]()) return p; return 7; };
+const skipped = p => (p === 2 && S.type && !S.type.items.length) || (p === 3 && !causes().length && (!!S.item || (!!S.type && !S.type.items.length))) || (p === 6 && !F.has.loc && !F.has.room);
+const firstInvalid = () => { for (let p = 1; p <= 7; p++) if (!valid[p]()) return p; return 8; };
 
 // ======================= เปลี่ยนหน้า =======================
 function go(page, fromHistory) {
@@ -215,17 +218,17 @@ function edit(page) {
   S.backTo = Math.max(S.backTo, S.page);
   go(page);
 }
-addEventListener('popstate', e => { if (F && e.state && e.state.p && S.page <= 7) go(e.state.p, true); });
+addEventListener('popstate', e => { if (F && e.state && e.state.p && S.page <= 8) go(e.state.p, true); });
 
 // ======================= ชิ้นส่วน =======================
 const word = () => S.type ? S.type.word : 'อุปกรณ์/ระบบ';
 function steps() {
-  const list = [1, 2, 3, 4, 5, 6].filter(p => !skipped(p));
-  const at = S.page > 6 ? list.length : list.indexOf(S.page);
+  const list = [1, 2, 3, 4, 5, 6, 7].filter(p => !skipped(p));
+  const at = S.page > 7 ? list.length : list.indexOf(S.page);
   const li = list.map((p, i) => i === at
     ? h('li', { class: 'now', 'aria-current': 'step' }, h('span', { class: 'pill' }, h('small', {}, (i + 1) + '/' + list.length), p === 2 ? word() : TEXT.steps[p - 1]))
     : h('li', { class: i < at ? 'on' : '' }, h('span', { class: 'dot' })));
-  if (S.page > 6) li.push(h('li', { class: 'now', 'aria-current': 'step' }, h('span', { class: 'pill' }, TEXT.steps[6])));
+  if (S.page > 7) li.push(h('li', { class: 'now', 'aria-current': 'step' }, h('span', { class: 'pill' }, TEXT.steps[7])));
   return h('header', {}, h('ol', { class: 'steps', 'aria-label': 'ขั้นตอน' }, li));
 }
 function prevChips() {
@@ -233,9 +236,10 @@ function prevChips() {
   const add = (p, text, short) => { if (text && p < S.page && !skipped(p)) c.push(h('button', { class: 'chip' + (short ? ' short' : ''), type: 'button', onclick: () => edit(p) }, text)); };
   add(1, S.type && S.type.t);
   add(2, S.item && S.item.t);
-  add(3, S.symptom.trim().replace(/\s+/g, ' '), true);
-  add(4, S.files.length + F.files.chat ? '📎 ' + t('nFiles', { 'จำนวน': S.files.length + F.files.chat }) : '');
-  add(5, [placeText() && '📍 ' + placeText(), S.room.trim()].filter(Boolean).join(' • '));
+  add(3, S.cause && S.cause.t);
+  add(4, S.detail.trim().replace(/\s+/g, ' '), true);
+  add(5, S.files.length + F.files.chat ? '📎 ' + t('nFiles', { 'จำนวน': S.files.length + F.files.chat }) : '');
+  add(6, [placeText() && '📍 ' + placeText(), S.room.trim()].filter(Boolean).join(' • '));
   return c.length ? h('div', { class: 'prev' }, h('p', {}, TEXT.prev), h('div', { class: 'chips' }, c)) : null;
 }
 const head = (title, sub) => h('div', {}, h('h1', { tabindex: '-1', style: 'margin-top:0' }, title), sub ? h('p', { class: 'sub', style: 'margin-bottom:0' }, sub) : null);
@@ -246,6 +250,8 @@ function choice(label, on, pick, o = {}) {
     h('span', { class: 't' }, o.desc !== undefined ? [h('b', {}, label), o.desc ? h('span', {}, o.desc) : null] : label),
     on ? h('span', { class: 'm', 'aria-hidden': 'true' }, '✓') : o.arrow ? h('span', { class: 'm', 'aria-hidden': 'true' }, '›') : null);
 }
+/** ปุ่มตัวเลือก 2 คอลัมน์ • มีชื่อยาว = คอลัมน์เดียว */
+const options = (list, now, pick) => h('div', { class: list.some(x => x.t.length > 18) ? 'list' : 'grid' }, list.map(x => choice(x.t, now === x, () => pick(x))));
 const backBtn = () => h('button', { class: 'ctl back', type: 'button', onclick: back }, TEXT.back);
 const nextBtn = (label, on) => h('button', { class: 'btn', type: 'button', id: 'next', disabled: on === undefined ? !valid[S.page]() : !on, onclick: next }, label || TEXT.next);
 const refreshNext = () => { const b = document.getElementById('next'); if (b) b.disabled = !valid[S.page](); };
@@ -255,37 +261,41 @@ const clearErr = () => { delete S.errs[S.page]; const e = document.querySelector
 const pages = {
   1: () => [[head(TEXT.p1), errBox(),
     h('div', { class: 'list' }, F.types.map(x => choice(x.t, S.type === x, () => {
-      if (S.type !== x) { S.type = x; S.item = null; }
+      if (S.type !== x) { S.type = x; S.item = null; S.cause = null; }
       clearErr(); next();
     }, { icon: x.icon, desc: x.desc, arrow: true })))],
     S.type ? [nextBtn()] : [h('button', { class: 'ctl', type: 'button', onclick: () => toChat('quick') }, TEXT.unsure1)]],
 
   2: () => [[head(t('p2', { 'คำ': word() })), errBox(),
-    h('div', { class: 'grid' }, S.type.items.map(x => choice(x.t, S.item === x, () => { S.item = x; clearErr(); next(); })))],
+    options(S.type.items, S.item, x => { if (S.item !== x) { S.item = x; S.cause = null; } clearErr(); next(); })],
     [backBtn(), S.item ? nextBtn() : h('button', { class: 'ctl', type: 'button', onclick: () => toChat('quick') }, TEXT.unsure2)]],
 
-  3: () => [[head(TEXT.p3, TEXT.p3sub),
-    h('div', {}, h('textarea', { class: 'in', 'aria-label': TEXT.p3, placeholder: TEXT.p3hint, maxlength: F.symptomMax, value: S.symptom,
-      oninput: e => { S.symptom = e.target.value; clearErr(); refreshNext(); } }), errBox()),
-    h('div', { class: 'warn' }, TEXT.p3warn)], [backBtn(), nextBtn()]],
+  3: () => [[head(TEXT.p3), errBox(),
+    options(causes(), S.cause, x => { S.cause = x; clearErr(); next(); })],
+    [backBtn(), S.cause ? nextBtn() : h('button', { class: 'ctl', type: 'button', onclick: () => toChat('quick') }, TEXT.unsure2)]],
 
-  4: () => {
+  4: () => [[head(TEXT.p4, TEXT.p4sub),
+    h('div', {}, h('textarea', { class: 'in', 'aria-label': TEXT.p4, placeholder: TEXT.p4hint, maxlength: F.detailMax, value: S.detail,
+      oninput: e => { S.detail = e.target.value; clearErr(); refreshNext(); } }), errBox()),
+    h('div', { class: 'warn' }, TEXT.p4warn)], [backBtn(), nextBtn()]],
+
+  5: () => {
     const n = S.files.length, pick = h('input', { type: 'file', hidden: true, multiple: true, id: 'pick',
       accept: 'image/*,' + F.files.types.map(x => '.' + x).join(','), onchange: e => addFiles([...e.target.files]) });
     const open = () => pick.click();
     const info = { 'จำนวน': maxFiles(), 'ขนาด': F.files.mb };
-    return [[head(n ? t('p4has', { 'จำนวน': n }) : TEXT.p4, t('p4sub', info)), pick,
-      F.files.chat ? h('p', { class: 'sub' }, t('p4chat', { 'จำนวน': F.files.chat })) : null,
+    return [[head(n ? t('p5has', { 'จำนวน': n }) : TEXT.p5, t('p5sub', info)), pick,
+      F.files.chat ? h('p', { class: 'sub' }, t('p5chat', { 'จำนวน': F.files.chat })) : null,
       n ? h('div', { class: 'list' }, S.files.map(f => h('div', { class: 'file' }, h('span', { 'aria-hidden': 'true' }, /^image\//.test(f.type) ? '🖼️' : '📄'),
         h('div', { class: 't' }, h('div', {}, f.name), h('span', {}, sizeText(f.blob.size))),
-        h('button', { type: 'button', 'aria-label': 'ลบ ' + f.name, onclick: () => { S.files = S.files.filter(x => x !== f); delete S.errs[4]; render(); } }, '🗑️'))),
-        n < maxFiles() ? h('button', { class: 'ctl full', type: 'button', onclick: open }, TEXT.p4add) : null)
-        : maxFiles() > 0 ? h('button', { class: 'drop', type: 'button', onclick: open }, h('i', { 'aria-hidden': 'true' }, '📎'), h('b', {}, TEXT.p4btn), h('span', {}, TEXT.p4types)) : null,
-      errBox(), h('div', { class: 'warn' }, TEXT.p4warn)],
+        h('button', { type: 'button', 'aria-label': 'ลบ ' + f.name, onclick: () => { S.files = S.files.filter(x => x !== f); delete S.errs[5]; render(); } }, '🗑️'))),
+        n < maxFiles() ? h('button', { class: 'ctl full', type: 'button', onclick: open }, TEXT.p5add) : null)
+        : maxFiles() > 0 ? h('button', { class: 'drop', type: 'button', onclick: open }, h('i', { 'aria-hidden': 'true' }, '📎'), h('b', {}, TEXT.p5btn), h('span', {}, TEXT.p5types)) : null,
+      errBox(), h('div', { class: 'warn' }, TEXT.p5warn)],
       [backBtn(), nextBtn(n || F.files.chat ? TEXT.next : TEXT.skip)]];
   },
 
-  5: () => {
+  6: () => {
     const many = F.sites.length > 1;
     const box = h('div', { class: 'sites' + (many ? '' : ' one'), id: 'sites' }, F.sites.map((s, i) => h('section', { class: 'site', 'aria-label': s.t },
       h('h2', {}, h('span', {}, '📍 ' + s.t), many ? h('small', {}, (i + 1) + '/' + F.sites.length) : null),
@@ -300,13 +310,13 @@ const pages = {
       const i = Math.round(box.scrollLeft / (box.children[1].offsetLeft - box.children[0].offsetLeft));
       if (i !== S.siteAt && F.sites[i]) { S.siteAt = i; [...dots.children].forEach((d, k) => d.setAttribute('aria-current', String(k === i))); }
     }, { passive: true });
-    return [[head(TEXT.p5 + (F.need.loc ? '' : TEXT.optional)), F.has.loc ? box : null, F.has.loc ? dots : null, errBox(),
+    return [[head(TEXT.p6 + (F.need.loc ? '' : TEXT.optional)), F.has.loc ? box : null, F.has.loc ? dots : null, errBox(),
       F.has.room ? h('div', {}, h('label', { for: 'room' }, TEXT.room + (F.need.room ? '' : TEXT.optional)),
         h('input', { class: 'in', id: 'room', maxlength: 100, placeholder: TEXT.roomHint, value: S.room, oninput: e => { S.room = e.target.value; refreshNext(); } })) : null],
       [backBtn(), nextBtn()]];
   },
 
-  6: () => {
+  7: () => {
     const p = F.profile;
     // other = ปุ่ม "ใช้…อื่น" • ไม่มี = ช่องกรอกแสดงใต้ค่าเดิมเลย พิมพ์แล้วใช้ค่าใหม่ ลบหมดกลับไปใช้ค่าเดิม
     const ask = (label, old, use, val, set, other, attrs, eKey, ok) => {
@@ -322,7 +332,7 @@ const pages = {
         oldBox, old && other ? choice(other, !use, () => pickOld(false)) : null,
         use && other ? null : input, use && other ? null : err);
     };
-    return [[head(TEXT.p6), errBox(),
+    return [[head(TEXT.p7), errBox(),
       ask(TEXT.email, p.email, S.useEmail, S.email, (u, v) => { S.useEmail = u; S.email = v; }, TEXT.emailOther,
         { type: 'email', inputmode: 'email', autocomplete: 'email', autocapitalize: 'off', placeholder: TEXT.emailHint, maxlength: 200, 'data-k': 'email' }, 'eEmail', isEmail),
       F.has.phone ? ask(TEXT.phone + (F.need.phone ? '' : TEXT.optional), p.phone, S.usePhone, S.phone, (u, v) => { S.usePhone = u; S.phone = v; }, '',
@@ -330,23 +340,23 @@ const pages = {
       [backBtn(), nextBtn(TEXT.check)]];
   },
 
-  7: () => {
+  8: () => {
     const n = S.files.length + F.files.chat;
     const row = (p, k, v) => v === null || skipped(p) ? null : h('button', { type: 'button', onclick: () => edit(p), 'aria-label': 'แก้ ' + k }, h('span', { class: 'k' }, k), h('span', { class: 'v' }, v), h('span', { class: 'e', 'aria-hidden': 'true' }, '✎'));
-    return [[head(TEXT.p7, TEXT.p7sub), h('div', { class: 'rows' },
-      row(1, TEXT.rowType, S.type.t), S.item ? row(2, word(), S.item.t) : null, row(3, TEXT.rowSymptom, S.symptom.trim()),
-      row(4, TEXT.rowFiles, n ? t('nFiles', { 'จำนวน': n }) : TEXT.none),
-      F.has.loc ? row(5, TEXT.rowSite, placeText() || TEXT.none) : null, F.has.room ? row(5, TEXT.rowRoom, S.room.trim() || TEXT.none) : null,
-      row(6, TEXT.rowEmail, emailValue()), F.has.phone ? row(6, TEXT.rowPhone, phoneValue() || TEXT.none) : null)],
+    return [[head(TEXT.p8, TEXT.p8sub), h('div', { class: 'rows' },
+      row(1, TEXT.rowType, S.type.t), S.item ? row(2, word(), S.item.t) : null, S.cause ? row(3, TEXT.rowCause, S.cause.t) : null, row(4, TEXT.rowDetail, S.detail.trim()),
+      row(5, TEXT.rowFiles, n ? t('nFiles', { 'จำนวน': n }) : TEXT.none),
+      F.has.loc ? row(6, TEXT.rowSite, placeText() || TEXT.none) : null, F.has.room ? row(6, TEXT.rowRoom, S.room.trim() || TEXT.none) : null,
+      row(7, TEXT.rowEmail, emailValue()), F.has.phone ? row(7, TEXT.rowPhone, phoneValue() || TEXT.none) : null)],
       [backBtn(), h('button', { class: 'btn', type: 'button', onclick: submit }, TEXT.send)]];
   }
 };
 
 function render() {
   const [body, foot] = pages[S.page]();
-  const top = S.page < 7 ? prevChips() : null;
+  const top = S.page < 8 ? prevChips() : null;
   app.replaceChildren(steps(), h('main', {}, top, body), h('footer', {}, foot));
-  if (S.page === 5 && F.sites.length > 1) showSite(S.siteAt);
+  if (S.page === 6 && F.sites.length > 1) showSite(S.siteAt);
   if (render.last !== S.page) { render.last = S.page; app.querySelector('h1').focus({ preventScroll: true }); }
 }
 function showSite(i, smooth) {
@@ -371,20 +381,20 @@ async function shrink(file) {
   } catch (e) { return file; }
 }
 async function addFiles(list) {
-  delete S.errs[4];
+  delete S.errs[5];
   const drop = document.querySelector('.drop b, .list>.ctl');
-  if (drop) drop.textContent = TEXT.p4wait;
+  if (drop) drop.textContent = TEXT.p5wait;
   for (const file of list) {
     let name = file.name || 'รูป.jpg';
     const ext = (name.match(/\.([A-Za-z0-9]+)$/) || [])[1] || '';
-    if (!F.files.types.includes(ext.toLowerCase())) { S.errs[4] = t('eType', { 'ชื่อ': name }); continue; }
-    if (S.files.length >= maxFiles()) { S.errs[4] = t('eMax', { 'จำนวน': maxFiles() }); break; }
+    if (!F.files.types.includes(ext.toLowerCase())) { S.errs[5] = t('eType', { 'ชื่อ': name }); continue; }
+    if (S.files.length >= maxFiles()) { S.errs[5] = t('eMax', { 'จำนวน': maxFiles() }); break; }
     const blob = await shrink(file);
     if (blob !== file) name = name.replace(/\.[^.]+$/, '') + '.jpg';
-    if (S.files.reduce((s, f) => s + f.blob.size, blob.size) > F.files.mb * 1048576) { S.errs[4] = t('eSize', { 'ขนาด': F.files.mb }); continue; }
+    if (S.files.reduce((s, f) => s + f.blob.size, blob.size) > F.files.mb * 1048576) { S.errs[5] = t('eSize', { 'ขนาด': F.files.mb }); continue; }
     S.files.push({ name, type: blob.type || file.type || 'application/octet-stream', blob });
   }
-  if (S.page === 4) render();
+  if (S.page === 5) render();
 }
 const toBase64 = blob => new Promise((ok, no) => {
   const r = new FileReader();
@@ -396,19 +406,19 @@ const toBase64 = blob => new Promise((ok, no) => {
 // ======================= ส่ง =======================
 async function submit() {
   const bad = firstInvalid();
-  if (bad < 7) { S.backTo = 7; return go(bad); }
+  if (bad < 8) { S.backTo = 8; return go(bad); }
   message('', S.files.length ? TEXT.sendingFiles : TEXT.sending, TEXT.dontClose, [], true);
   let r;
   try {
     const files = [];
     for (const f of S.files) files.push({ name: f.name, type: f.type, data: await toBase64(f.blob) });
-    r = await api('submit', { id: S.id, type: S.type.v, item: S.item ? S.item.v : '', symptom: S.symptom.trim(),
+    r = await api('submit', { id: S.id, type: S.type.v, item: S.item ? S.item.v : '', cause: S.cause ? S.cause.v : '', detail: S.detail.trim(),
       site: S.site ? S.site.v : '', building: S.building ? S.building.v : '', room: S.room.trim(), email: emailValue(), phone: phoneValue(), files });
   } catch (e) { console.error(e); return fail('Net', submit); }       // รหัส S.id เดิม → ส่งซ้ำไม่ได้ ticket ซ้ำ
   if (r.ok) return finish(r);
   if (r.page) {                       // คำตอบบางข้อไม่ผ่าน → กลับไปหน้านั้น
     S.errs[r.page] = TEXT[{ password: 'ePassword', email: 'eEmail', phone: 'ePhone', files: 'eFiles' }[r.error] || 'eField'];
-    S.backTo = 7;
+    S.backTo = 8;
     return go(r.page);
   }
   fail({ login: 'Login', friend: 'Friend', form: 'Form', busy: 'Busy' }[r.error] || 'Send', submit);
@@ -428,7 +438,7 @@ async function say(text) {
 }
 async function toChat(kind) {
   if (await say(CHAT[kind])) return liff.closeWindow();
-  message('💬', TEXT.manual, '', F ? [h('button', { class: 'ctl', type: 'button', onclick: () => go(S.page > 7 ? 1 : S.page) }, TEXT.editBack)] : []);
+  message('💬', TEXT.manual, '', F ? [h('button', { class: 'ctl', type: 'button', onclick: () => go(S.page > 8 ? 1 : S.page) }, TEXT.editBack)] : []);
 }
 
 function message(icon, title, sub, buttons, busy, number) {
@@ -439,7 +449,7 @@ function message(icon, title, sub, buttons, busy, number) {
 function fail(kind, again) {
   const b = [];
   if (again && ['Net', 'Send', 'Busy'].includes(kind)) b.push(h('button', { class: 'btn', type: 'button', onclick: again }, TEXT.retry));
-  if (F && again === submit && kind !== 'Login') b.push(h('button', { class: 'ctl', type: 'button', onclick: () => go(7) }, TEXT.editBack));
+  if (F && again === submit && kind !== 'Login') b.push(h('button', { class: 'ctl', type: 'button', onclick: () => go(8) }, TEXT.editBack));
   if (kind === 'Form') b.push(h('button', { class: 'btn', type: 'button', onclick: () => toChat('chat') }, TEXT.inChat));
   message('⚠️', TEXT['f' + kind], TEXT['f' + kind + 'Sub'], b);
 }
