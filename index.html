@@ -104,7 +104,7 @@ main>.sites{margin:0 0 8px;display:flex;gap:12px;overflow-x:auto;scroll-snap-typ
 </style>
 </head>
 <body>
-<div id="app"><div class="center" role="status"><div class="spin"></div><p>กำลังเปิดฟอร์ม</p></div></div>
+<div id="app"><div class="center" role="status"><div class="spin"></div><p>กำลังเปิด</p></div></div>
 <noscript>เปิด JavaScript เพื่อใช้ฟอร์มนี้</noscript>
 <script src="config.js"></script>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
@@ -126,15 +126,19 @@ const TEXT = {
   p8: '📋 ตรวจสอบก่อนส่ง', p8sub: 'แตะรายการเพื่อแก้', rowType: 'ประเภท', rowCause: 'อาการ', rowDetail: 'รายละเอียด', rowFiles: 'ไฟล์แนบ', rowSite: 'สถานที่', rowRoom: 'ห้อง/ชั้น', rowEmail: '📧 อีเมล', rowPhone: '📞 เบอร์', none: 'ไม่มี', nFiles: '{จำนวน} ไฟล์',
   back: '‹ ย้อนกลับ', next: 'ถัดไป', skip: '⏭️ ข้าม', check: 'ตรวจสอบก่อนส่ง', send: '📨 ยืนยันส่ง',
   sending: 'กำลังส่งเรื่อง', sendingFiles: 'กำลังส่งเรื่องและไฟล์ อาจใช้เวลาสักครู่', dontClose: 'อย่าเพิ่งปิดหน้านี้',
-  done: 'ส่งเรื่องแล้ว', doneSub: 'ดูรายละเอียดได้ในแชต', lost: '⚠️ แนบไม่สำเร็จ {จำนวน} ไฟล์ ส่งเพิ่มได้ทางเมนู "สอบถามทั่วไป"', close: 'กลับไปที่แชต',
+  done: 'ส่งเรื่องแล้ว', doneSub: 'ดูรายละเอียดได้ในแชต', lost: '⚠️ แนบไม่สำเร็จ {จำนวน} ไฟล์ ส่งเพิ่มได้ทางเมนู "สอบถามเบื้องต้น"', close: 'กลับไปที่แชต',
   eEmail: 'อีเมลไม่ถูกต้อง', ePhone: 'ใส่มือถือ 10 หลัก หรือเบอร์องค์กร 4 หลัก', ePassword: '🔐 พบข้อความคล้ายรหัสผ่าน ลบออกก่อนส่ง ถ้าเป็นรหัสอื่น ให้ระบุชื่อ เช่น รหัสเครื่อง PR-0012',
   eFiles: 'ไฟล์ไม่ผ่าน ลองเอาออกแล้วแนบใหม่', eField: 'ตัวเลือกเปลี่ยนไป เลือกใหม่อีกครั้ง', eMax: 'แนบได้ไม่เกิน {จำนวน} ไฟล์', eSize: 'ไฟล์รวมกันเกิน {ขนาด} MB', eType: 'ไฟล์ชนิดนี้แนบไม่ได้: {ชื่อ}',
   fNet: 'เชื่อมต่อไม่ได้', fNetSub: 'ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง', fSend: 'ส่งไม่สำเร็จ', fSendSub: 'ข้อมูลที่กรอกยังอยู่ ลองส่งอีกครั้ง', fBusy: 'เรื่องนี้กำลังส่งอยู่', fBusySub: 'รอสักครู่แล้วลองอีกครั้ง',
   fLogin: 'หมดเวลา', fLoginSub: 'ปิดหน้านี้ แล้วเปิดฟอร์มจากแชตใหม่', fFriend: 'ยังไม่ได้เพิ่มเพื่อน', fFriendSub: 'เพิ่ม LINE OA เป็นเพื่อนก่อน แล้วเปิดฟอร์มจากแชต', fForm: 'ฟอร์มนี้ใช้ไม่ได้ชั่วคราว', fFormSub: 'กรอกในแชตแทนได้', fSetup: 'ยังตั้งค่าหน้าเว็บไม่ครบ', fSetupSub: 'ใส่ LIFF_ID และ API_URL ใน config.js',
+  // ยืนยันตัวตน
+  aOpen: 'กำลังเปิดหน้าล็อกอิน', aCheck: 'กำลังยืนยันตัวตน', aWait: 'รอสักครู่', aDone: 'ยืนยันตัวตนแล้ว', aDoneSub: 'กำลังกลับไปที่แชต', aDoneOut: 'กลับไปที่แชต แล้วกดเมนูอีกครั้ง',
+  aFail: 'ยืนยันไม่สำเร็จ', aFailSub: 'ลองใหม่ หรือเปิดในเบราว์เซอร์แทน', aFailOut: 'ลองใหม่อีกครั้ง', aExpired: 'ใช้เวลานานเกินไป ลองใหม่อีกครั้ง', aEmail: 'บัญชีนี้ใช้ไม่ได้ ใช้บัญชี Microsoft ขององค์กร', aSetup: 'ระบบยืนยันตัวตนยังตั้งค่าไม่ครบ', aBrowser: 'เปิดในเบราว์เซอร์', aHelp: 'เข้าบัญชีไม่ได้', aHelpOut: 'กลับไปที่แชต แล้วกด "เข้าบัญชีไม่ได้"',
+  fAuth: 'ต้องยืนยันตัวตนอีกครั้ง', fAuthSub: 'ปิดหน้านี้ แล้วกด "แจ้งปัญหา" ในแชต',
   retry: 'ลองอีกครั้ง', inChat: '💬 กรอกในแชตแทน', editBack: 'กลับไปแก้ไข', manual: 'ปิดหน้านี้ แล้วกด "แจ้งปัญหา" ในแชต'
 };
-// ข้อความที่พิมพ์ในแชตแทนผู้ใช้ • ต้องตรงกับ LIFF_TEXT ใน Liff.gs
-const CHAT = { sent: id => '📨 ส่งแจ้งปัญหา #' + id + ' แล้ว', quick: 'แจ้งปัญหาแบบง่าย', chat: 'แจ้งปัญหาในแชต' };
+// ข้อความที่พิมพ์ในแชตแทนผู้ใช้ • ต้องตรงกับ LIFF_TEXT ใน Liff.gs และ AUTH_TEXT ใน Auth.gs
+const CHAT = { sent: id => '📨 ส่งแจ้งปัญหา #' + id + ' แล้ว', quick: 'แจ้งปัญหาแบบง่าย', chat: 'แจ้งปัญหาในแชต', authDone: '🔐 ยืนยันตัวตนแล้ว', authHelp: 'เข้าบัญชีไม่ได้' };
 
 // ======================= เครื่องมือ =======================
 const app = document.getElementById('app');
@@ -333,7 +337,8 @@ const pages = {
         use && other ? null : input, use && other ? null : err);
     };
     return [[head(TEXT.p7), errBox(),
-      ask(TEXT.email, p.email, S.useEmail, S.email, (u, v) => { S.useEmail = u; S.email = v; }, TEXT.emailOther,
+      F.lockEmail ? h('div', { class: 'list', style: 'gap:6px' }, h('div', { style: 'font-weight:600;font-size:14px' }, TEXT.email), h('div', { class: 'file' }, h('div', { class: 't' }, h('div', {}, p.email)), '🔐'))
+      : ask(TEXT.email, p.email, S.useEmail, S.email, (u, v) => { S.useEmail = u; S.email = v; }, TEXT.emailOther,
         { type: 'email', inputmode: 'email', autocomplete: 'email', autocapitalize: 'off', placeholder: TEXT.emailHint, maxlength: 200, 'data-k': 'email' }, 'eEmail', isEmail),
       F.has.phone ? ask(TEXT.phone + (F.need.phone ? '' : TEXT.optional), p.phone, S.usePhone, S.phone, (u, v) => { S.usePhone = u; S.phone = v; }, '',
         { type: 'tel', inputmode: 'tel', autocomplete: 'tel', placeholder: TEXT.phoneHint, maxlength: 20, 'data-k': 'phone' }, 'ePhone', isPhone) : null],
@@ -421,7 +426,7 @@ async function submit() {
     S.backTo = 8;
     return go(r.page);
   }
-  fail({ login: 'Login', friend: 'Friend', form: 'Form', busy: 'Busy' }[r.error] || 'Send', submit);
+  fail({ login: 'Login', friend: 'Friend', form: 'Form', busy: 'Busy', auth: 'Auth' }[r.error] || 'Send', submit);
 }
 async function finish(r) {
   S.page = 9;
@@ -449,15 +454,58 @@ function message(icon, title, sub, buttons, busy, number) {
 function fail(kind, again) {
   const b = [];
   if (again && ['Net', 'Send', 'Busy'].includes(kind)) b.push(h('button', { class: 'btn', type: 'button', onclick: again }, TEXT.retry));
-  if (F && again === submit && kind !== 'Login') b.push(h('button', { class: 'ctl', type: 'button', onclick: () => go(8) }, TEXT.editBack));
+  if (F && again === submit && !['Login', 'Auth'].includes(kind)) b.push(h('button', { class: 'ctl', type: 'button', onclick: () => go(8) }, TEXT.editBack));
   if (kind === 'Form') b.push(h('button', { class: 'btn', type: 'button', onclick: () => toChat('chat') }, TEXT.inChat));
   message('⚠️', TEXT['f' + kind], TEXT['f' + kind + 'Sub'], b);
+}
+
+// ======================= ยืนยันตัวตนด้วยบัญชี Microsoft =======================
+// เปิดจากการ์ดในแชต (?auth=1) หรือฟอร์มพบว่ายังไม่ยืนยัน • หน้านี้ไม่เห็นรหัสผ่านและ token
+const pageUrl = location.origin + location.pathname;      // = Redirect URI ที่ลงทะเบียนใน Entra
+const wantAuth = () => { const q = new URLSearchParams(location.search); return q.get('auth') === '1' || /[?&]auth=1/.test(q.get('liff.state') || ''); };
+let authMode = wantAuth();
+/** กลับมาจาก Microsoft: #code=…&state=ms… • อ่านแล้วลบออกจาก URL ก่อนเริ่ม LIFF */
+let msBack = (() => {
+  const q = new URLSearchParams(location.hash.slice(1)), state = q.get('state') || '';
+  if (!/^ms[0-9a-f]{32}$/.test(state)) return null;
+  history.replaceState(null, '', location.pathname + location.search);
+  return { state, code: q.get('code') || '', reason: q.get('error') || '' };
+})();
+
+async function authOpen(form) {
+  message('', TEXT.aOpen, TEXT.aWait, [], true);
+  let r;
+  try { r = await api('auth_start', { redirect: pageUrl, form }); } catch (e) { console.error(e); return fail('Net', () => authOpen(form)); }
+  if (r.ok) return location.replace(r.url);
+  authFail(r, form);
+}
+async function authBack(back) {
+  message('', TEXT.aCheck, TEXT.aWait, [], true);
+  let r;
+  try { r = await api('auth_finish', back); } catch (e) { console.error(e); return authFail({}, false); }      // code ใช้ได้ครั้งเดียว → เริ่มล็อกอินใหม่
+  if (!r.ok) return authFail(r, r.form);
+  authMode = false;
+  if (r.form) return start();
+  const told = await say(CHAT.authDone);
+  message('✅', TEXT.aDone, told ? TEXT.aDoneSub : TEXT.aDoneOut, liff.isInClient() ? [h('button', { class: 'btn', type: 'button', onclick: () => liff.closeWindow() }, TEXT.close)] : []);
+  if (told) setTimeout(() => liff.closeWindow(), 800);
+}
+function authFail(r, form) {
+  if (r.error === 'login') return fail('Login');
+  if (r.error === 'friend') return fail('Friend');
+  const inApp = liff.isInClient();
+  const btn = (cls, text, fn) => h('button', { class: cls, type: 'button', onclick: fn }, text);
+  message('⚠️', TEXT.aFail, { auth_expired: TEXT.aExpired, auth_email: TEXT.aEmail, auth_setup: TEXT.aSetup }[r.error] || (inApp ? TEXT.aFailSub : TEXT.aFailOut), [
+    btn('btn', TEXT.retry, () => authOpen(!!form)),
+    inApp ? btn('ctl', TEXT.aBrowser, () => liff.openWindow({ url: pageUrl + '?auth=1', external: true })) : null,
+    btn('ctl', TEXT.aHelp, async () => { if (await say(CHAT.authHelp)) return liff.closeWindow(); message('💬', TEXT.aHelpOut, '', []); })
+  ].filter(x => x));
 }
 
 // ======================= เริ่ม =======================
 async function start() {
   if (!/^\d+-\w+$/.test(CONFIG.LIFF_ID) || !/^https:\/\/.+\/exec$/.test(CONFIG.API_URL)) return fail('Setup');
-  message('', 'กำลังเปิดฟอร์ม', '', [], true);
+  message('', msBack ? TEXT.aCheck : authMode ? TEXT.aOpen : 'กำลังเปิดฟอร์ม', '', [], true);
   try {
     if (!start.ready) {
       await liff.init({ liffId: CONFIG.LIFF_ID });
@@ -466,7 +514,10 @@ async function start() {
     if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
     const d = liff.getDecodedIDToken();
     if (d && d.exp * 1000 < Date.now() + 60000 && !liff.isInClient()) { liff.logout(); return liff.login({ redirectUri: location.href }); }
+    if (msBack) { const b = msBack; msBack = null; return authBack(b); }
+    if (authMode || wantAuth()) return authOpen(false);
     const r = await api('init');
+    if (r.error === 'auth') return authOpen(true);
     if (!r.ok) return fail({ login: 'Login', friend: 'Friend', form: 'Form' }[r.error] || 'Net', start);
     F = r;
     S.useEmail = !!F.profile.email;
