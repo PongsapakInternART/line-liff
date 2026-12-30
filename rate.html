@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ให้คะแนน</title>
+<link rel="preload" as="image" href="img/rate-strip.png?v=1">
+<style>
+/* ต้นแบบ: Figma หน้า Main กรอบ "แบบที่ตกลงแล้ว 30 ธ.ค." • LIFF ขนาด Compact (ครึ่งจอ) • สีตรงกับ Style.gs */
+:root{--bg:#ecfafc;--box:#fff;--text:#3f424d;--hint:#6a6d7c;--primary:#566fd8;--on:#fdc07a;--off:#b8bac1;--danger:#bc4840}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"IBM Plex Sans Thai","Noto Sans Thai","Sarabun",Roboto,"Segoe UI",sans-serif;overscroll-behavior:none}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:disabled{cursor:default}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+#app{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;max-width:480px;margin:0 auto}
+.hero{width:100%;aspect-ratio:1200/205;background:#f9c9cf url(img/rate-strip.png?v=1) center/cover;flex:none}
+.hero.big{aspect-ratio:1200/456;background-image:url(img/rate-thanks.png?v=1)}
+.ticket{background:var(--box);border-radius:0 0 12px 12px;padding:4px 12px;font-size:19px;display:flex;gap:8px;flex:none;min-height:36px;align-items:center}
+.ticket b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+form,.done{flex:1;display:flex;flex-direction:column;padding:10px 20px calc(12px + env(safe-area-inset-bottom))}
+.row{display:flex;align-items:center;justify-content:space-between;border:0;margin:0;padding:0;min-width:0}
+.row span{font-size:14px}
+.row.main span{font-size:16px;font-weight:600}
+.stars{display:flex;flex:none}
+.stars button{width:44px;height:36px;display:grid;place-items:center}
+.main .stars button{height:44px}
+.stars svg{width:32px;height:32px;fill:var(--off);transition:fill .12s,transform .12s}
+.main .stars svg,.done .stars svg{width:40px;height:40px}
+.stars .on svg{fill:var(--on)}
+.stars button:active svg{transform:scale(1.15)}
+textarea{flex:1;min-height:52px;max-height:140px;width:100%;margin:6px 0;border:1px solid transparent;border-radius:12px;background:var(--box);padding:6px 12px;resize:none;display:block}
+textarea::placeholder{color:var(--hint);opacity:1;font-size:14px}
+textarea:focus{outline:none;border-color:var(--primary)}
+.btn{width:100%;min-height:44px;border-radius:8px;background:var(--primary);color:#fff;font-weight:600;flex:none}
+.btn:disabled{opacity:.45}
+.done{align-items:center;text-align:center;gap:8px;padding-top:16px}
+.done h1{font-size:22px;margin:0}
+.done h1:focus-visible{outline:none}
+.done p{margin:0;color:var(--hint)}
+.done .btn{margin-top:auto}
+.done .stars{gap:4px}
+.spin{width:36px;height:36px;border:4px solid #c7d7ff;border-top-color:var(--primary);border-radius:50%;animation:r 1s linear infinite;margin:8px}
+@keyframes r{to{transform:rotate(1turn)}}
+/* จอเตี้ย หรือแป้นพิมพ์ขึ้นอยู่ → ซ่อนภาพ ให้ช่องรีวิวกับปุ่มอยู่บนจอพร้อมกัน */
+@media (max-height:325px){.hero:not(.big){display:none}.hero.big{aspect-ratio:1200/205;background-image:url(img/rate-strip.png?v=1)}}
+.typing .hero{display:none}
+@media (prefers-reduced-motion:reduce){.stars svg{transition:none}.spin{animation-duration:3s}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>เปิด JavaScript เพื่อใช้หน้านี้</noscript>
+<script src="config.js"></script>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+'use strict';
+// ======================= ข้อความ =======================
+const TEXT = {
+  overall: 'โดยรวม', convenience: 'ความสะดวก', service: 'การให้บริการ', star: '{n} ดาว',
+  review: 'รีวิว เช่น การใช้งานแชต, การบริการของเจ้าหน้าที่', send: 'ยืนยัน', again: 'บันทึกคะแนนใหม่',
+  sending: 'กำลังส่ง', thanks: 'ขอบคุณสำหรับคะแนน', close: 'กลับไปที่แชต',
+  fail: 'ส่งไม่สำเร็จ', failSub: 'คะแนนและรีวิวยังอยู่ ลองส่งอีกครั้ง', retry: 'ลองอีกครั้ง',
+  net: 'เชื่อมต่อไม่ได้', netSub: 'ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง',
+  owner: 'ให้คะแนนเรื่องนี้ไม่ได้', ownerSub: 'ใช้บัญชี LINE ที่แจ้งเรื่องนี้',
+  login: 'หมดเวลา', loginSub: 'ปิดหน้านี้ แล้วแตะดาวในแชตอีกครั้ง',
+  friend: 'ยังไม่ได้เพิ่มเพื่อน', friendSub: 'เพิ่ม LINE OA เป็นเพื่อนก่อน แล้วแตะดาวในแชตอีกครั้ง',
+  setup: 'เปิดหน้านี้ไม่ได้', setupSub: 'แตะดาวในแชตเพื่อให้คะแนน'
+};
+const REVIEW_MAX = 1000;       // เท่ากับ RATE_REVIEW_MAX ใน Rate.gs
+const STAR = 'M18.1 5.85C18.7 4.01 21.3 4.01 21.9 5.85L24.04 12.44C24.31 13.26 25.08 13.82 25.94 13.82L32.87 13.82C34.8 13.82 35.61 16.3 34.04 17.44L28.44 21.51C27.74 22.02 27.45 22.92 27.71 23.74L29.85 30.33C30.45 32.17 28.34 33.7 26.78 32.56L21.18 28.49C20.47 27.98 19.53 27.98 18.82 28.49L13.22 32.56C11.66 33.7 9.55 32.17 10.15 30.33L12.29 23.74C12.55 22.92 12.26 22.02 11.56 21.51L5.96 17.44C4.39 16.3 5.2 13.82 7.13 13.82L14.06 13.82C14.92 13.82 15.69 13.26 15.96 12.44Z';
+
+// ======================= ข้อมูลจากลิงก์ =======================
+/** ลิงก์จากการ์ด: ?t=เลขเรื่อง&s=ดาวที่แตะ&l=LIFF ID • ก่อน liff.init ค่าอยู่ใน liff.state */
+const link = (() => {
+  const q = new URLSearchParams(location.search), st = new URLSearchParams((q.get('liff.state') || '').replace(/^[^?]*\?/, ''));
+  const get = k => q.get(k) || st.get(k) || '';
+  const s = Number(get('s'));
+  return { ticket: get('t').replace(/\D/g, '').slice(0, 15), stars: s >= 1 && s <= 5 && Number.isInteger(s) ? s : 0, liffId: (window.CONFIG && CONFIG.RATE_LIFF_ID) || get('l') };
+})();
+const S = { overall: link.stars, convenience: 0, service: 0, review: '', subject: '', old: false, loaded: false, touched: {} };
+
+// ======================= เครื่องมือ =======================
+const app = document.getElementById('app');
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false));
+  return el;
+}
+function starIcon() {
+  const ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+  s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', STAR); s.append(p);
+  return s;
+}
+async function api(action, data) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45000);
+  try {
+    const res = await fetch(CONFIG.API_URL + '?src=liff', {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal,
+      body: JSON.stringify(Object.assign({ action, token: liff.getIDToken(), ticket: link.ticket }, data))
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } finally { clearTimeout(timer); }
+}
+
+// ======================= หน้าให้คะแนน =======================
+const hero = big => h('div', { class: big ? 'hero big' : 'hero' });
+const ticketRow = () => h('div', { class: 'ticket' }, h('span', {}, '#' + link.ticket), h('b', {}, S.subject));
+let sendBtn = null;          // null = ไม่ได้อยู่หน้าให้คะแนน
+let redraw = [];             // วาดหน้าให้คะแนนใหม่ตามค่าใน S
+
+function starsRow(key) {
+  const box = h('div', { class: 'stars', role: 'group', 'aria-label': TEXT[key] });
+  const draw = () => [...box.children].forEach((b, i) => { b.className = i < S[key] ? 'on' : ''; b.setAttribute('aria-pressed', String(i + 1 === S[key])); });
+  for (let n = 1; n <= 5; n++) box.append(h('button', { type: 'button', 'aria-label': TEXT.star.replace('{n}', n), onclick: () => {
+    S[key] = key !== 'overall' && S[key] === n ? 0 : n;         // ข้อที่ไม่บังคับ แตะดาวเดิมซ้ำ = เอาออก
+    S.touched[key] = true;
+    draw();
+    if (sendBtn) sendBtn.disabled = !S.overall;
+  } }, starIcon()));
+  draw();
+  redraw.push(draw);
+  return h('div', { class: key === 'overall' ? 'row main' : 'row' }, h('span', {}, TEXT[key]), box);
+}
+
+function form() {
+  redraw = [];
+  const review = h('textarea', { placeholder: TEXT.review, 'aria-label': TEXT.review, maxlength: REVIEW_MAX, oninput: e => { S.review = e.target.value; S.touched.review = true; } });
+  review.value = S.review;
+  const btn = sendBtn = h('button', { class: 'btn', type: 'submit' });
+  const label = () => { btn.textContent = S.old ? TEXT.again : TEXT.send; btn.disabled = !S.overall; if (!S.touched.review) review.value = S.review; };
+  label();
+  redraw.push(label);
+  // แป้นพิมพ์ขึ้น → ซ่อนภาพ แล้วเลื่อนให้เห็นช่องรีวิวกับปุ่มพร้อมกัน
+  const show = () => setTimeout(() => { if (document.activeElement === review) btn.scrollIntoView({ block: 'end' }); }, 300);
+  review.addEventListener('focus', () => { document.body.classList.add('typing'); show(); });
+  review.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== review) document.body.classList.remove('typing'); }, 150));
+  if (window.visualViewport) visualViewport.onresize = show;
+  app.replaceChildren(hero(), ticketRow(), h('form', { onsubmit: e => { e.preventDefault(); send(); } },
+    starsRow('overall'), starsRow('convenience'), starsRow('service'), review, sendBtn));
+}
+
+/** หน้ารอ/ผล • extra = ดาวหรือวงกลมหมุน • btn = [ข้อความ, ฟังก์ชัน] */
+function show(title, sub, btn, extra, big) {
+  document.body.classList.remove('typing');
+  sendBtn = null;
+  const t = h('h1', { tabindex: '-1' }, title);
+  app.replaceChildren(hero(big), ticketRow(), h('div', { class: 'done', role: 'status' }, t, sub ? h('p', {}, sub) : null, extra, btn ? h('button', { class: 'btn', type: 'button', onclick: btn[1] }, btn[0]) : null));
+  t.focus({ preventScroll: true });
+}
+
+async function send() {
+  if (!S.overall) return;
+  if (document.activeElement) document.activeElement.blur();
+  show(TEXT.sending, '', null, h('div', { class: 'spin' }));
+  let r = {};
+  try {
+    await boot();
+    r = await api('rate_save', { overall: S.overall, convenience: S.convenience, service: S.service, review: S.review.trim(), loaded: S.loaded });
+  } catch (e) { console.error(e); }
+  if (r.ok) {
+    const stars = h('div', { class: 'stars', role: 'img', 'aria-label': TEXT.star.replace('{n}', S.overall) }, [1, 2, 3, 4, 5].map(n => h('div', { class: n <= S.overall ? 'on' : '' }, starIcon())));
+    return show(TEXT.thanks, '', liff.isInClient() ? [TEXT.close, () => liff.closeWindow()] : null, stars, true);
+  }
+  if (['owner', 'login', 'friend'].includes(r.error)) return show(TEXT[r.error], TEXT[r.error + 'Sub']);
+  show(TEXT.fail, TEXT.failSub, [TEXT.retry, send]);
+}
+
+// ======================= เริ่ม =======================
+// แสดงดาวให้กดได้ทันที แล้วค่อยเติมชื่อเรื่องกับคะแนนเดิมเมื่อโหลดเสร็จ (Apps Script ใช้เวลาราว 2 วินาที)
+let ready = null;
+const boot = () => ready || (ready = init().catch(e => { ready = null; throw e; }));       // เริ่มไม่สำเร็จ → ลองใหม่ได้
+async function init() {
+  await liff.init({ liffId: link.liffId });
+  const login = () => { liff.login({ redirectUri: location.href }); return new Promise(() => {}); };      // กำลังไปหน้าล็อกอิน (เปิดนอกแอป LINE)
+  if (!liff.isLoggedIn()) return login();
+  const d = liff.getDecodedIDToken();
+  if (d && d.exp * 1000 < Date.now() + 60000 && !liff.isInClient()) { liff.logout(); return login(); }
+}
+async function start() {
+  if (!link.ticket || !/^\d+-\w+$/.test(link.liffId) || !window.CONFIG || !/^https:\/\/.+\/exec$/.test(CONFIG.API_URL)) return show(TEXT.setup, TEXT.setupSub);
+  form();
+  let r;
+  try { await boot(); r = await api('rate_init'); } catch (e) {
+    console.error(e);
+    if (sendBtn) show(TEXT.net, TEXT.netSub, [TEXT.retry, start]);
+    return;
+  }
+  if (!r.ok) return sendBtn && show(TEXT[r.error] ? TEXT[r.error] : TEXT.net, TEXT[r.error + 'Sub'] || TEXT.netSub, TEXT[r.error] ? null : [TEXT.retry, start]);
+  S.subject = r.subject || '';
+  const b = document.querySelector('.ticket b');
+  if (b) b.textContent = S.subject;
+  if (!sendBtn) return;          // กดส่งไปแล้ว
+  S.loaded = true;
+  if (!r.old) return;
+  S.old = true;
+  // คะแนนเดิม: เติมเฉพาะข้อที่ยังไม่ได้แตะ • ดาวที่เพิ่งแตะในแชตมาก่อนคะแนนเดิม
+  if (!S.overall) S.overall = r.old.overall;
+  ['convenience', 'service', 'review'].forEach(k => { if (!S.touched[k]) S[k] = r.old[k] || S[k]; });
+  redraw.forEach(f => f());
+}
+start();
+</script>
+</body>
+</html>
